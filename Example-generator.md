@@ -1,0 +1,1 @@
+Here will be desc of example generator
