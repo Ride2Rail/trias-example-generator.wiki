@@ -7,6 +7,7 @@ trias_big_root = etree.parse("../xml_examples/example-offers.xml", parser=parser
 trip_res_list = trias_big_root.findall(".//ns3:TripResult", NS)
 ```
 
+We iteratively merge the tripresults, if they have equal first and last stops (or addresses) (_start\_stop\_equal_) and if they start +-1 hour from the first triprequest (_time\_within\_range_).
 
 ```python
 merged_trip_res = [[trip_res_list[0]]]
@@ -22,12 +23,57 @@ for trip_res_1 in trip_res_list[1:]:
     if not merged:
         merged_trip_res.append([trip_res_1])
 
-# selected_merged_trips = [6, 18, 21, 26, 30, 33, 45, 67, 107]
+```
+As the next step we examined the trips belonging to a single mobility request, we picked 11 of them, which will serve as examples - stored in a list _sel\_merged\_trips
+```python
 selected_merged_trips = [4, 6, 16, 17, 24, 29, 38, 41, 60, 63, 11]
 
 sel_merged_trips = [merged_trip_res[i] for i in selected_merged_trips]
 ```
+For each of these trips we create a XML structure:
+```python
+ggg_parent = etree.Element('{http://www.vdv.de/trias}Trias', nsmap=NS)
+gg_parent = etree.Element('{http://www.vdv.de/trias}ServiceDelivery', nsmap=NS)
+g_parent = etree.Element('{http://www.vdv.de/trias}DeliveryPayload', nsmap=NS)
+parent = etree.Element('{http://www.vdv.de/trias}TripResponse', nsmap=NS)
 
-## Enrichment of TRIAS examples by ride sharing 
+ggg_parent.append(gg_parent)
+
+# append the user info
+for t_el in trias_big_root[0]:
+    if t_el.tag == '{http://www.vdv.de/trias}DeliveryPayload':
+        break
+    gg_parent.append(deepcopy(t_el))
+
+gg_parent.append(g_parent)
+```
+
+Next, we write each TRIAS example belonging to a single mobility request. As first, we add locations and addresses to the beginning of the file, then we copy the TripResults and write the file into _xml\_examples_ directory, with names _sing\_mob\_exmpl\_i\_.xml, where _i_ is the number of example.
+```python
+for i, mer_trip_res in enumerate(sel_merged_trips):
+    parent = etree.Element('{http://www.vdv.de/trias}TripResponse', nsmap=NS)
+    g_parent.append(parent)
+    # get stop references from trip list
+    my_loc_list = get_loc_list(mer_trip_res)
+    # get list of full locations
+    stop_ref_list = get_stop_ref_list(my_loc_list, location_dict)
+    loc_element = create_Locations_element(stop_ref_list)
+
+    parent.append(loc_element)
+    # deepcopy the trips into parent TripResponse
+    for trip_res in mer_trip_res:
+        parent.append(deepcopy(trip_res))
+    # change the user ID according to the example
+    change_user_id(gg_parent, i)
+    et = etree.ElementTree(ggg_parent)
+    et.write('../xml_examples/basic_examples/sing_mob_exmpl_' + str(i) + '.xml', pretty_print=True,
+             xml_declaration=True, encoding='UTF-8', standalone='yes')
+    # remove reference from parents
+    parent.getparent().remove(parent)
+```
+
+If you change the _merged\_trip\_stats_ variable to _True_, the script will also output the statistics about the trips, tickets, transport modes etc.
+
+## Enrichment of TRIAS examples by ride-sharing 
 
 ## Enrichment of TRIAS data by TSP data
