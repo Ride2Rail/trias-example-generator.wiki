@@ -1,3 +1,5 @@
+Here we describe the code for single mobility request generation from the provided TRIAS example, RS data addition and TSP data generation.
+To run these scripts, you need to add [xml_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples) directory to the root of this directory.
 ## Single mobility request creation
 Description of [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/mobility_request_generation_TRIAS.py)
 
