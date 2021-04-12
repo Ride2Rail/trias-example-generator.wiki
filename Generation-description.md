@@ -1,4 +1,6 @@
-# Generation description
+This page describes the process of the TRIAS single mobility request extraction, together with ridesharing data generation and enrichment of examples with TSP DATA.
+
+## Single mobility request extraction
 At first, we grouped all the TripResults, where a group should correspond to a single mobility request, based on start and end StopPoint, and similar start time (+- 1 hour from the first trip) using the code [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/test-cases-generator/blob/master/generator/mobility_request_generation_TRIAS.py).
 From this set of single mobility requests we have chosen 11 examples based on used transport modes and count of TripResults. Each of these single mobility requests is in a an  XML file in the directory [Single mobility requests - TRIAS (dir)](https://github.com/Ride2Rail/test-cases-generator/tree/master/output_files/single_mobility_request_examples), and coactive:UserId in each single mobility request ends with its number, e.g. for [sing_mob_exmpl_3.xml](https://github.com/Ride2Rail/test-cases-generator/blob/master/output_files/single_mobility_request_examples/sing_mob_exmpl_3.xml) the UserId is: '8d6ba330-fefd-44ef-87a5-exmpl3'.
 
