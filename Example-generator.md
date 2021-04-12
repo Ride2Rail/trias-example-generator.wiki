@@ -24,13 +24,13 @@ for trip_res_1 in trip_res_list[1:]:
         merged_trip_res.append([trip_res_1])
 
 ```
-As the next step we examined the trips belonging to a single mobility request, we picked 11 of them, which will serve as examples - stored in a list _sel\_merged\_trips
+As the next step we examined the groups of trips belonging to a single mobility request, we picked 11 of them, which will serve as examples - stored in a list _sel\_merged\_trips
 ```python
 selected_merged_trips = [4, 6, 16, 17, 24, 29, 38, 41, 60, 63, 11]
 
 sel_merged_trips = [merged_trip_res[i] for i in selected_merged_trips]
 ```
-For each of these trips we create a XML structure:
+For each of these trips we create an XML structure:
 ```python
 ggg_parent = etree.Element('{http://www.vdv.de/trias}Trias', nsmap=NS)
 gg_parent = etree.Element('{http://www.vdv.de/trias}ServiceDelivery', nsmap=NS)
@@ -75,5 +75,8 @@ for i, mer_trip_res in enumerate(sel_merged_trips):
 If you change the _merged\_trip\_stats_ variable to _True_, the script will also output the statistics about the trips, tickets, transport modes etc.
 
 ## Enrichment of TRIAS examples by ride-sharing 
+For generation of ridesharing data were used examples _sing\_mob\_exmpl\_1.xml_, _sing\_mob\_exmpl\_3.xml_, _sing\_mob\_exmpl\_10.xml_  
+[ridesharing_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/ridesharing_generator.py)
 
 ## Enrichment of TRIAS data by TSP data
+
