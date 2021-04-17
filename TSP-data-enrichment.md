@@ -1,4 +1,4 @@
-A provided TRIAS single mobility request is enriched with TSP data in the following way.
+A provided TRIAS single mobility request is enriched with TSP data in the following way. The TSP data enrichment consists in generating factors and values with a certain probability to the ticket of non-walking legs.
 
 ## Description of examples enrichment with TSP data
 Each of the single mobility requests was enriched with TSP data (considering transport modes) with three probability levels of occurrence, which we encoded in the filename using the following codes: {v_1 = 0.25, v_2 = 0.5, v_3 = 0.75}, e.g. in file 'enriched_example_0_v_2.xml' has each TSP factor probability of occurrence = 0.5 (so the higher number the more factors each TripResult in the file should have). Also, the the code of probability is added to the coactive:UserId, e.g. '8d6ba330-fefd-44ef-87a5-exmpl3-v-2' for 0.5 probability. The factors were generated to the Ticket element ns3:Extension, if the ticket was not a dummy or pure walking ticket in the following way:
