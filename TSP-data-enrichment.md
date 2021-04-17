@@ -1,0 +1,1 @@
+A provided TRIAS single mobility request is enriched with TSP data the following way.
