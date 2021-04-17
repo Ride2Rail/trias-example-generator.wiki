@@ -5,3 +5,6 @@ There are 3 main python code files to work with the examples:
 1. Code for generating mobility requests from the large TRIAS examples [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/mobility_request_generation_TRIAS.py)
 2. Code for generation of single mobility requests with ridesharing [ridesharing_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/ridesharing_generator.py) - Although the final ones have been manually changed.
 3. Code for enriching the TRIAS examples with TSP data [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py)
+
+For the description of example generation please head to the [Example-generator](https://github.com/Ride2Rail/trias-example-generator/wiki/Example-generator) page 
+For TSP data enriching head to the [Generation-description](https://github.com/Ride2Rail/trias-example-generator/wiki/Generation-description) page
