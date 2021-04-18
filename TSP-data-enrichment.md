@@ -42,13 +42,9 @@ Next, is the seed is set and examples are generated.
 * _create\_SubElement_ - adds to an element provided as _\_parent_ a subelement with a given tag, text and attributes.
 * _add\_TSP\_info_ - adds provided TSP info to a specified element, as OfferitemContext element with two child Code and Value, where to the Code element is _code parameter added as text with a _legid appended to _code if provided. The _value is added as text to the Value element.
 * _change\_append\_user\_id_ - appends the text_append parameter to User or Traveller element's text.
-
-
+* _get\_mode_ - finds the mode of the leg which ID is provided as legid, inside a TripResult provided as a parameter trip_res and returns it as a string. If the mode is not found, an error message is printed and 0 returned.
+* _datetime\_to\_unix_ - function to convert datetime to Unix timestamp if the time is below Unix 0 (negative) add it to Unix time
+* _random\_date_ - random date generation for a given range (start, end) in a provided format. The prop parameter is the probability serving as a proportion between start and date which specifies exactly the date.
+* _generate\_value_ - generate a value for a given factor, where the val_dict is a dictionary with factor names as keys and list of [domain, from, to] as values. The range domain is taken from the 0 index and the range from 1 and 2 indices of the list. If the domain is not from {'real', 'int', 'date'}, where int is also for binary values, it returns an error.
 #
-***
-# ! old text below
 
-Hence, for each of 11 single mobility requests, we created a directory and created 3 versions (3 probability levels) by enriching the request with TSP data. These directories can be found in [extended examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/basic_examples_TSP).
-
-### TSP enriched ridesharing data
-XMLs containing ridesharing data were enriched the same way as the previous single mobility requests and placed into directory [rs_tsp_examples](https://github.com/Ride2Rail/test-cases-generator/tree/master/ridesharing_generator/rs_tsp_examples).
