@@ -22,13 +22,31 @@ Each of the single mobility requests was enriched with TSP data (considering tra
 
 The code used to enrich TRIAS data with TSP data is stored in [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py).
 
+### Code structure and running
+
 The structure of the code is as follows:
 
 The factors with corresponding transport modes are stored in the _factors\_modes\_dict_ dictionary, and an inverted dictionary is _modes\_factors\_dict_, where are transport modes as key and list of factors as a value stored. 
 Value domain for each factor is stored in _factor\_values\_dict_.
 The next important dictionary is _factor\_probabilities\_dict_, storing probability of occurrence for each factor, currently equal for all factors.
 
+The two most important functions are:
+* _\enrich\_trip\_result_ - it generates all the required TSP data to a TripResult
+* _generate\_examples_ - iterates the _\enrich\_trip\_result_ function, reads and writes the XML files.
 
+The code to run is then behind all the functions on the bottom, where the two dictionaries _all\_examples_ and _rs\_examples_ serve as a configuration for basic examples and RS examples respectively. Then there is _factor\_probability\_values_ list, which stores the required probabilities of occurence.
+Next, is the seed is set and examples are generated.
+
+### Help functions
+* _err\_print_ - gives error output, currently just outputs text to sys.stderr
+* _create\_SubElement_ - adds to an element provided as _\_parent_ a subelement with a given tag, text and attributes.
+* _add\_TSP\_info_ - adds provided TSP info to a specified element, as OfferitemContext element with two child Code and Value, where to the Code element is _code parameter added as text with a _legid appended to _code if provided. The _value is added as text to the Value element.
+* _change\_append\_user\_id_ - appends the text_append parameter to User or Traveller element's text.
+
+
+#
+***
+# ! old text below
 
 Hence, for each of 11 single mobility requests, we created a directory and created 3 versions (3 probability levels) by enriching the request with TSP data. These directories can be found in [extended examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/basic_examples_TSP).
 
