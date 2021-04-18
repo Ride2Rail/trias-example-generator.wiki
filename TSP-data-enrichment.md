@@ -22,7 +22,7 @@ Each of the single mobility requests was enriched with TSP data (considering tra
 
 The code used to enrich TRIAS data with TSP data is stored in [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py).
 
-### Code structure and running
+## Code structure and running
 
 The structure of the code is as follows:
 
