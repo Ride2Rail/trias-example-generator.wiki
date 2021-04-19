@@ -101,64 +101,7 @@ for i, mer_trip_res in enumerate(sel_merged_trips):
 If you change the _merged\_trip\_stats_ variable to _True_, the script will also output the statistics about the trips, tickets, transport modes etc.
 
 ### Enrichment of TRIAS examples by ride-sharing 
-For generation of ridesharing data were used examples _sing\_mob\_exmpl\_1.xml_, _sing\_mob\_exmpl\_3.xml_, _sing\_mob\_exmpl\_10.xml_  using code from
+For generation of ridesharing data were used examples _sing\_mob\_exmpl\_1.xml_, _sing\_mob\_exmpl\_3.xml_, _sing\_mob\_exmpl\_10.xml_ using code from
 [ridesharing_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/ridesharing_generator.py) and manual amendments.
 
-### Enrichment of TRIAS data by TSP data
-To enrich the TRIAS data with Travel Service Provider (TSP) data, we used the following script:
-[TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py).
-At first, we used dictionary _factor\_probabilitites\_dict_ to define probabilities of factors, and _factors_modes_dict_ to define available transport modes for the factors, _factors\_values\_dict_ sets the domain values for the factors.
-
-The following code at the end of the file is called to generate the examples
-```python
-# for all examples
-all_examples = {
-    'example_path': '../xml_examples/basic_examples/sing_mob_exmpl_',
-    'file_num': list(range(0, 11)),
-    'generation_dir': '../xml_examples/basic_examples_TSP/example_',
-    'xml_name': 'enriched_example_'
-}
-
-# for examples with RS data
-rs_examples = {
-    'example_path': '../xml_examples/RS_examples_/rs_exmpl_',
-    'file_num': [1, 3, 10],
-    'generation_dir': '../xml_examples/RS_examples_TSP/',
-    'xml_name': 'rs_tsp_example_'
-}
-
-# set seed
-random.seed(123)
-
-# generate TSP data
-generate_examples(all_examples)
-# generate ridesharing TSP data
-generate_examples(rs_examples)
-```
-The first two dictionaries (_all\_examples_, _rs\_examples_) are used for configuration the paths and names for the input and output XML files. Next, the 
-seed is set and _generate\_examples_ function is called to generate TSP data.
-
-```python
-def generate_examples(path_dict, probabilities=[0.25, 0.5, 0.75]):
-    for enriched_ver in range(1, 4):
-        for key in factor_probabilitites_dict.keys():
-            factor_probabilitites_dict[key] = probabilities[enriched_ver - 1]
-        # directory with single mobility request examples
-        # add sing_mob_exmpl_10.xml to the end
-        for i in path_dict['file_num']:
-            file = path_dict['example_path'] + str(i) + '.xml'
-            if os.path.isfile(file):
-                example_root = etree.parse(file, parser=parser).getroot()
-                change_append_user_id(example_root, '-v-' + str(enriched_ver))
-                for trip_res in example_root.findall(".//ns3:TripResult", NS):
-                    enrich_trip_restult(trip_res)
-                path = path_dict['generation_dir'] + path_dict['xml_name']
-                if path_dict['generation_dir'] == '../output_files/basic_examples_TSP/example_':
-                    path = path_dict['generation_dir'] + str(i) + "/" + path_dict['xml_name']
-                etree.ElementTree(example_root).write(path + str(i) + '_v_' + str(enriched_ver) + '.xml',
-                                                      pretty_print=True, xml_declaration=True, encoding='UTF-8',
-                                                      standalone='yes')
-            else:
-                print(file + 'seems not like a valid file', file=sys.stderr)
-```
-This method generates for each non-walking ticket of each example factors with random values from the specified domains. The probability of occurrence of each factor is specified in _probabilities_ variable and is iterated so that for each of _probabilities_ value are examples generated. For more details of the generation see _enrich\_trip\_result_ method. This script works for both - with and without RS examples.
+The generation of RS data just follows the agreed xsd schema about ridesharing data. The trip containing the RS data is then printed.
