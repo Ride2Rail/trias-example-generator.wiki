@@ -7,4 +7,4 @@ There are 3 main python code files to work with the examples:
 3. Code for enriching the TRIAS examples with TSP data [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py)
 
 For TSP data enriching head to the [TSP data enrichment](https://github.com/Ride2Rail/trias-example-generator/wiki/TSP-data-enrichment) page.
-For the description of single mobility request extraction head to the [Example generator](https://github.com/Ride2Rail/trias-example-generator/wiki/Example-generator) page.
+For the description of single mobility request extraction head to the [TRIAS example extraction](https://github.com/Ride2Rail/trias-example-generator/wiki/Generation-description) page.
