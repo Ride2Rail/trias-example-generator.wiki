@@ -32,7 +32,7 @@ The next important dictionary is _factor\_probabilities\_dict_, storing probabil
 
 The two most important functions are:
 * _enrich\_trip\_result_ - it generates all the required TSP data to a TripResult
-* _generate\_examples_ - iterates the _\enrich\_trip\_result_ function, reads and writes the XML files.
+* _generate\_examples_ - iterates the _enrich\_trip\_result_ function, reads and writes the XML files.
 
 The code to run is then behind all the functions on the bottom, where the two dictionaries _all\_examples_ and _rs\_examples_ serve as a configuration for basic examples and RS examples respectively. Then there is _factor\_probability\_values_ list, which stores the required probabilities of occurence.
 Next, is the seed is set and examples are generated.
