@@ -36,6 +36,32 @@ The two most important functions are:
 
 The code to run is then behind all the functions on the bottom, where the two dictionaries _all\_examples_ and _rs\_examples_ serve as a configuration for basic examples and RS examples respectively. Then there is _factor\_probability\_values_ list, which stores the required probabilities of occurence.
 Next, is the seed is set and examples are generated.
+The code:
+```python
+# for all examples
+all_examples = {
+    'example_path': '../xml_examples/basic_examples/sing_mob_exmpl_',
+    'file_num': list(range(0, 11)),
+    'generation_dir': '../xml_examples/basic_examples_TSP/example_',
+    'xml_name': 'enriched_example_'
+}
+
+# for examples with RS data
+rs_examples = {
+    'example_path': '../xml_examples/RS_examples_/rs_exmpl_',
+    'file_num': [1, 3, 10],
+    'generation_dir': '../xml_examples/RS_examples_TSP/',
+    'xml_name': 'rs_tsp_example_'
+}
+
+# set seed
+random.seed(123)
+
+# generate TSP data
+generate_examples(all_examples)
+# generate ridesharing TSP data
+generate_examples(rs_examples)
+```
 
 ### Help functions
 * _err\_print_ - gives error output, currently just outputs text to sys.stderr
