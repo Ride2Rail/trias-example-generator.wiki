@@ -16,7 +16,7 @@ We took a trip from the single mobility request, and changed one or two TripLegs
 Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesharing leg with id 'RS-leg-id-3'. Also, the OfferId and TickedId for ridesharing both end with suffix 'rs1'. The 3 ridesharing enriched TRIAS XMLs are in the directory [RS_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/RS_examples).
 
 
-For more information please read "R2R description.docx"
+For more information please read "R2R description.docx" and [ridesharing-extended-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples#ridesharing-extended-xml-examples) section of the trias-generator-xml-examples repo.
 
 .csv and .xml files in the folder [output_files](https://github.com/Ride2Rail/test-cases-generator/tree/master/output_files) are outputs of the example analyses
 
