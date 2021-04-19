@@ -20,11 +20,10 @@ An example of factor with its value added to Extension is below:
 ```
 Each of the single mobility requests was enriched with TSP data (considering transport modes) with three probability levels of occurrence, which we encoded in the filename using the following codes and probabilities: {v_1 = 0.25, v_2 = 0.5, v_3 = 0.75}, e.g. in file 'enriched_example_0_v_2.xml' has each TSP factor probability of occurrence = 0.5. Therefore, the higher the probability the more factors each TripResult in the file should have.
 
-The code used to enrich TRIAS data with TSP data is stored in [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py).
-
 ## Code structure and running
 
-The structure of the code is as follows:
+The code used to enrich TRIAS data with TSP data is stored in [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py). To run the code just copy the whole directory [XML examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples) _trias-generator-xml-examples_ repository into root of this repository, i.e. the whole xml_examples directory with its content. Then just run the [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py) as a script and all the files should be generated. 
+Below, we describe the structure and a more detailed look at the running of the code.
 
 The factors with corresponding transport modes are stored in the _factors\_modes\_dict_ dictionary, and an inverted dictionary is _modes\_factors\_dict_, where are transport modes as key and list of factors as a value stored. 
 Value domain for each factor is stored in _factor\_values\_dict_.
