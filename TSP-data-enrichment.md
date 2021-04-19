@@ -32,10 +32,17 @@ The next important dictionary is _factor\_probabilities\_dict_, storing probabil
 
 The two most important functions are:
 * _enrich\_trip\_result_ - it generates all the required TSP data to a TripResult
+    * it iterates over all the legs of the TripResult, if the trip leg transport mode is 'walk' or 'unknown' it skips the leg
+    * for the legs that were not skipped are factors randomly selected (with the provided probability), and a value for each factor is generated.
+    * after factor generation, are the factors added to the Tickets Extension
 * _generate\_examples_ - iterates the _enrich\_trip\_result_ function, reads and writes the XML files.
+    * for each of the provided probabilities it iterates the following steps
+    * for each file number provided in the path_dict dictionary it does the following:
+    * reads the corresponding XML file containing a single mobility request and iteratively enriches all TripResults with randomly generated TSP data using _enrich\_trip\_result_ function
+    * then it writes the enriched single mobility request into a new XML file
 
-The code to run is then behind all the functions on the bottom, where the two dictionaries _all\_examples_ and _rs\_examples_ serve as a configuration for basic examples and RS examples respectively. Then there is _factor\_probability\_values_ list, which stores the required probabilities of occurence.
-Next, is the seed is set and examples are generated.
+The code to run is then behind all the functions on the bottom, where the two dictionaries _all\_examples_ and _rs\_examples_ serve as a configuration for basic examples and RS examples, respectively. Then there is _factor\_probability\_values_ list storing the required probabilities of occurrence.
+Next, is the seed is set, and examples are generated.
 The code:
 ```python
 # for all examples
@@ -70,7 +77,7 @@ generate_examples(rs_examples)
 * _change\_append\_user\_id_ - appends the text_append parameter to User or Traveller element's text.
 * _get\_mode_ - finds the mode of the leg which ID is provided as legid, inside a TripResult provided as a parameter trip_res and returns it as a string. If the mode is not found, an error message is printed and 0 returned.
 * _datetime\_to\_unix_ - function to convert datetime to Unix timestamp if the time is below Unix 0 (negative) add it to Unix time
-* _random\_date_ - random date generation for a given range (start, end) in a provided format. The prop parameter is the probability serving as a proportion between start and date which specifies exactly the date.
+* _random\_date_ - random date generation for a given range (start, end) in a provided format. The prop parameter is the probability serving as a proportion between start and date, which specifies exactly the date.
 * _generate\_value_ - generate a value for a given factor, where the val_dict is a dictionary with factor names as keys and list of [domain, from, to] as values. The range domain is taken from the 0 index and the range from 1 and 2 indices of the list. If the domain is not from {'real', 'int', 'date'}, where int is also for binary values, it returns an error.
-#
+
 
