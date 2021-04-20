@@ -18,8 +18,6 @@ Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesha
 
 For more information please read "R2R description.docx" and [ridesharing-extended-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples#ridesharing-extended-xml-examples) section of the trias-generator-xml-examples repo.
 
-.csv and .xml files in the folder [output_files](https://github.com/Ride2Rail/test-cases-generator/tree/master/output_files) are outputs of the example analyses
-
 ## Code description
 Here, we describe the code for single mobility request generation from the provided TRIAS example, RS data addition and TSP data generation.
 To run these scripts, you need to add [xml_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples) directory to the root of this directory.
