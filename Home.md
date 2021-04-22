@@ -1,6 +1,6 @@
 # TSP data enricher and Generator of TRIAS examples 
 
-This repository serves for processing [TRIAS](https://www.vdv.de/ip-kom-oev.aspx) data for the need of searching for the most suitable transport connection between two points. Briefly, the TRIAS data is an XML file storing detailed information about offers provided for transportation connection search between two points. It stores info as transport modes, travel times, ticket information etc. 
+This repository serves for processing [TRIAS](https://www.vdv.de/ip-kom-oev.aspx) data for the need of searching for the most suitable transport connection between two points. Briefly, the TRIAS data is an XML file storing detailed information about offers provided by search for transportation possibilities between two points. It stores info as transport modes, travel times, ticket information etc. 
 
 As one of the goals of T3.1 of the ride to rail (R2R) project was the specification of the required travel service provider (TSP) data, which was not included in TRIAS examples provided, we had to generate it to the TRIAS examples based on the agreed format. Generally, refer to the generation of data to TRIAS files as TRIAS enrichment. We describe TRIAS enrichment with TSP data in detail on page [TSP data enrichment](https://github.com/Ride2Rail/trias-example-generator/wiki/TSP-data-enrichment) and the code performing this is in [TSP_data_generator.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/TSP_data_generator.py).
 
