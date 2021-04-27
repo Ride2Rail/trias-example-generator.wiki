@@ -11,10 +11,12 @@ This was done using the code [mobility_request_generation_TRIAS.py](https://gith
 
 ## Ridesharing data
 To enrich the examples with RideSharing (RS) data, which was missing in the example, we have chosen 3 extracted single mobility requests {[sing_mob_exmpl_1.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_1.xml), [sing_mob_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_3.xml), [sing_mob_exmpl_10.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_10.xml)}, and generated ridesharing (RS) data {[rs_exmpl_1.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_1.xml), [rs_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_3.xml), [rs_exmpl_10.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_10.xml)}.
+The XML schema used for ride-sharing is mainly inherited from plain [TRIAS xsd](https://github.com/VDVde/TRIAS/blob/master/Trias.xsd) schema. Only the nodes within the “coactive:” namespace (e.g. OfferItemContext) belong to the extended schema
+
 
 The RS data was added the following way:
 We took a trip from asingle mobility request example, and changed one or two TripLegs to a single RS leg as (ContinuousLeg) based on the agreed form from the RS xsd scheme. We added suffix 'rs' to each UserId of ridesharing single mobility request, e.g. '8d6ba330-fefd-44ef-87a5-rs-exmpl3'. 
-Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesharing leg with id 'RS-leg-id-3'. Also, the OfferId and TickedId for ridesharing both end with suffix 'rs1'. The 3 ridesharing enriched TRIAS XMLs are in the directory [RS_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/RS_examples).
+Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesharing leg with id 'RS-leg-id-3'. Also, the OfferId and TickedId for ridesharing both end with suffix 'rs1'. The 3 ridesharing enriched TRIAS XMLs are in the directory [RS_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/RS_examples). 
 
 For more information please read "R2R description.docx" and [ridesharing-extended-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples#ridesharing-extended-xml-examples) section of the trias-generator-xml-examples repo.
 
