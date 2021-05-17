@@ -2,7 +2,7 @@ This page describes the process of the TRIAS single mobility request extraction 
 
 ## Single mobility request extraction
 For T3.1 we got provided with an example of TRIAS data, containing offers for searches for transportation between two points, each stored as TripResults.
-As all the 559 TripResults (each representing a single trip) in the provided TRIAS XML example [example-offers.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/example-offers.xml) were under the same trip search element but were at different days and different locations. Therefore, we performed an analysis of this file and found similarities among the trip, so we decided to group them based on two similarity conditions, i.e. trips belonging to a single mobility request:
+As all the 559 TripResults (each representing a single trip) in the provided TRIAS XML example [example-offers.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/example-offers.xml) were provided in a single file under stored in the same trip search element but happened at different days and different locations. Therefore, we performed an analysis of this file and found similarities among the trip, so we decided to group them based on two similarity conditions, i.e. trips belonging to a single mobility request:
 - should start and end at the same stop point = same Start and End StopPoint (or Address)
 - should have start time within +- 1 hour
 
