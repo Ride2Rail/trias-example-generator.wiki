@@ -1,4 +1,4 @@
-This page describes the process of the TRIAS single mobility request extraction (trips belonging to a single search for transportation possibilities between two points), together with ridesharing data generation and enrichment of examples with TSP DATA. Note, that to run these scripts, you need access to [trias-generator-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples) private repository or a TRIAS XML file.
+This page describes the process of the TRIAS single mobility request extraction (trips belonging to a single search for transportation possibilities between two points), together with ridesharing data generation and enrichment of examples with TSP data. Note, that to run these scripts, you need access to [trias-generator-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples) private repository (storing privacy-sensitive TRIAS examples) or a TRIAS XML file.
 
 ## Single mobility request extraction
 For T3.1 we got provided with an example of TRIAS data, containing offers for searches for transportation between two points, each stored as TripResults.
