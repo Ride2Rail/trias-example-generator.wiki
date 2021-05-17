@@ -3,20 +3,19 @@ This page describes the process of the TRIAS single mobility request extraction 
 ## Single mobility request extraction
 For T3.1 we got provided with an example of TRIAS data, containing offers for searches for transportation between two points, each stored as TripResults.
 As all the 559 TripResults (each representing a single trip) in the provided TRIAS XML example [example-offers.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/example-offers.xml) were under the same trip search element but were at different days and different locations. Therefore, we performed an analysis of this file and found similarities among the trip, so we decided to group them based on two similarity conditions, i.e. trips belonging to a single mobility request:
-- should start and end at the same stop point = same Start and End StopPoint (or Addresss)
+- should start and end at the same stop point = same Start and End StopPoint (or Address)
 - should have start time within +- 1 hour
 
-This was done using the code [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/mobility_request_generation_TRIAS.py). This way we obtained 129 single mobility requests (grouped TripResults), and from these, we have chosen 11 examples based on used transport modes and counts of TripResults. Each of these single mobility requests is stored in a an XML file in the directory [basic_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/basic_examples), and coactive:UserId in each single mobility request ends with its number, e.g. for [sing_mob_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_3.xml) the UserId is: '8d6ba330-fefd-44ef-87a5-exmpl3'.
-* Note, that if you do not have access to [Ride2Rail/trias-generator-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples/) private repository containing these examples, some of these links will not work. 
+This was done using the code [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/mobility_request_generation_TRIAS.py). This way we obtained 129 single mobility requests (grouped TripResults), and from these, we have chosen 11 examples based on used transport modes and the counts of TripResults. Each of these single mobility requests is stored in a an XML file in the directory [basic_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/basic_examples), and coactive:UserId in each single mobility request ends with its number, e.g. for [sing_mob_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_3.xml) the UserId is: '8d6ba330-fefd-44ef-87a5-exmpl3'.
+* Note, that if you do not have access to [Ride2Rail/trias-generator-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples/) private repository containing these examples, some of these links will not work. This repository stores sensitive data, therefore is private.
 
 ## Ridesharing data
 To enrich the examples with RideSharing (RS) data, which was missing in the example, we have chosen 3 extracted single mobility requests {[sing_mob_exmpl_1.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_1.xml), [sing_mob_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_3.xml), [sing_mob_exmpl_10.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/basic_examples/sing_mob_exmpl_10.xml)}, and generated ridesharing (RS) data {[rs_exmpl_1.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_1.xml), [rs_exmpl_3.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_3.xml), [rs_exmpl_10.xml](https://github.com/Ride2Rail/trias-generator-xml-examples/blob/main/xml_examples/RS_examples/rs_exmpl_10.xml)}.
-The XML schema used for ride-sharing is mainly inherited from plain [TRIAS xsd](https://github.com/VDVde/TRIAS/blob/master/Trias.xsd) schema. Only the nodes within the “coactive:” namespace (e.g. OfferItemContext) belong to the extended schema
-
+The XML schema used for ride-sharing is mainly inherited from plain [TRIAS xsd](https://github.com/VDVde/TRIAS/blob/master/Trias.xsd) schema. Only the nodes within the “coactive:” namespace (e.g. OfferItemContext) belong to the extended schema.
 
 The RS data was added the following way:
-We took a trip from asingle mobility request example, and changed one or two TripLegs to a single RS leg as (ContinuousLeg) based on the agreed form from the RS xsd scheme. We added suffix 'rs' to each UserId of ridesharing single mobility request, e.g. '8d6ba330-fefd-44ef-87a5-rs-exmpl3'. 
-Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesharing leg with id 'RS-leg-id-3'. Also, the OfferId and TickedId for ridesharing both end with suffix 'rs1'. The 3 ridesharing enriched TRIAS XMLs are in the directory [RS_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/RS_examples). 
+We took a trip from a single mobility request example and changed one or two TripLegs to a single RS leg as (ContinuousLeg) based on the agreed form from the RS xsd scheme. We added suffix 'rs' to each UserId of ridesharing single mobility request, e.g. '8d6ba330-fefd-44ef-87a5-rs-exmpl3'. 
+Each leg has its Id with the file ID appended, e.g. rs_exmpl_3.xml has a ridesharing leg with id 'RS-leg-id-3'. Also, the OfferId and TickedId for ridesharing both end with the suffix 'rs1'. The 3 ridesharing enriched TRIAS XMLs are in the directory [RS_examples](https://github.com/Ride2Rail/trias-generator-xml-examples/tree/main/xml_examples/RS_examples). 
 
 For more information please read "R2R description.docx" and [ridesharing-extended-xml-examples](https://github.com/Ride2Rail/trias-generator-xml-examples#ridesharing-extended-xml-examples) section of the trias-generator-xml-examples repo.
 
@@ -27,7 +26,7 @@ To run these scripts, you need to add [xml_examples](https://github.com/Ride2Rai
 ### Single mobility request extraction
 Description of [mobility_request_generation_TRIAS.py](https://github.com/Ride2Rail/trias-example-generator/blob/main/src/mobility_request_generation_TRIAS.py)
 
-First, we split the large XML TRIAS example into TripResults ( totally 559) using the following code:
+First, we split the large XML TRIAS example into TripResults (totally 559) using the following code:
 ```python
 trias_big_root = etree.parse("../xml_examples/example-offers.xml", parser=parser).getroot()
 trip_res_list = trias_big_root.findall(".//ns3:TripResult", NS)
