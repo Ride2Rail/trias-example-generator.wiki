@@ -19,6 +19,53 @@ An example of factor with its value added to Extension is below:
   <coactive:Value>0.66</coactive:Value>
 </coactive:OfferItemContext>
 ```
+
+The factors have the following sets of transport modes:
+ - 'likelihood_of_delays': 'all',
+ - 'last_minute_changes': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'frequency_of_service': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'user_feedback': 'all',
+ - 'cleanliness': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'seating_quality': 'all',
+ - 'space_available': 'all',
+ - 'silence_area_presence': 'rail',
+ - 'privacy_level': 'all',
+ - 'bike_on_board': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'business_area_presence': {'rail', 'air'},
+ - 'internet_availability': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'plugs_or_charging_points': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'number_of_persons_sharing_trip': 'others-drive-car',
+ - 'shared_with_other_passengers': 'others-drive-car',
+ - 'safety_features': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'vehicle_age': 'others-drive-car',
+ - 'passenger_feedback': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
+ - 'certified_driver': 'others-drive-car',
+ - 'driver_license_issue_date': 'others-drive-car',
+ - 'repeated_trip': 'others-drive-car'
+
+The factors have the following domain values:
+  - 'likelihood_of_delays': real <0, 1>
+ - 'last_minute_changes': real <0, 1>
+ - 'frequency_of_service': integer <1, 20>
+ - 'user_feedback': real <1, 5>,
+ - 'cleanliness': real <1, 5>
+ - 'seating_quality': real <1, 5>
+ - 'space_available': real <1, 5>
+ - 'silence_area_presence': binary
+ - 'privacy_level': real <1, 5>
+ - 'bike_on_board': binary
+ - 'business_area_presence': binary
+ - 'internet_availability': binary
+ - 'plugs_or_charging_points': binary
+ - 'number_of_persons_sharing_trip': integer, 1, 20>
+ - 'shared_with_other_passengers': binary
+ - 'safety_features': real <1, 5>
+ - 'vehicle_age': integer <0, 25>
+ - 'passenger_feedback': real <1, 5>
+ - 'certified_driver': binary
+ - 'driver_license_issue_date': date <'1960-1-1T00:00:00.000Z', '2020-1-1T00:00:00.000Z'>
+ - 'repeated_trip': binary
+
 Each of the single mobility requests was enriched with TSP data (considering transport modes) with three probability levels of occurrence, which we encoded in the filename using the following codes and probabilities: {v_1 = 0.25, v_2 = 0.5, v_3 = 0.75}, e.g. in file 'enriched_example_0_v_2.xml' has each TSP factor probability of occurrence = 0.5. Therefore, the higher the probability the more factors each TripResult in the file should have.
 
 ## Code structure and running
