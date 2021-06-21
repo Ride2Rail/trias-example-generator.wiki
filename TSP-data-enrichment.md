@@ -36,6 +36,7 @@ The factors have the following sets of transport modes:
  - 'plugs_or_charging_points': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
  - 'number_of_persons_sharing_trip': 'others-drive-car',
  - 'shared_with_other_passengers': 'others-drive-car',
+ - 'can_share_cost': 'others-drive-car',
  - 'safety_features': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
  - 'vehicle_age': 'others-drive-car',
  - 'passenger_feedback': {'bus', 'tram', 'rail', 'metro', 'air', 'urbanRail', 'others-drive-car'},
@@ -59,6 +60,7 @@ The factors have the following domain values:
  - 'plugs_or_charging_points': binary
  - 'number_of_persons_sharing_trip': integer, 1, 20>
  - 'shared_with_other_passengers': binary
+ - 'can_share_cost': binary
  - 'safety_features': real <1, 5>
  - 'vehicle_age': integer <0, 25>
  - 'passenger_feedback': real <1, 5>
